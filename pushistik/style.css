@@ -518,3 +518,198 @@ input[type="password"]:focus {
         margin: 20px 0 0;
     }
 }
+
+/* ===== CSS-АНИМАЦИИ === */
+
+/* 1. Ключевые кадры (Keyframes) */
+
+/* Плавное появление сверху вниз */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Появление с выездом снизу */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Появление слева (для меню) */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Масштабирование (для карточек) */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Постоянная пульсация (для кнопок) */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Эффект парения (для аватара) */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+
+/* 2. Применение анимаций к элементам */
+
+/* --- Главная страница --- */
+.logo-block {
+    animation: fadeInDown 1s ease-out forwards; /* Появление шапки */
+}
+
+.main-nav {
+    animation: fadeInDown 1s ease-out 0.3s forwards; /* Появление меню с задержкой */
+    opacity: 0; /* Скрыто до начала анимации */
+}
+
+.nav-btn {
+    /* Плавный переход для ховера */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nav-btn:hover {
+    transform: translateY(-5px) scale(1.05); /* Приподнимаем и увеличиваем */
+    box-shadow: 0 10px 20px rgba(42, 157, 143, 0.3);
+    animation: pulse 1.5s infinite; /* Добавляем пульсацию */
+}
+
+/* --- Карточки (Специалисты и Услуги) --- */
+.specialist-card, .service-card {
+    animation: scaleIn 0.6s ease-out forwards;
+    opacity: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Задержка для эффекта "очереди" */
+.cards-grid article:nth-child(1) { animation-delay: 0.1s; }
+.cards-grid article:nth-child(2) { animation-delay: 0.3s; }
+.cards-grid article:nth-child(3) { animation-delay: 0.5s; }
+
+.specialist-card:hover, .service-card:hover {
+    transform: translateY(-10px); /* Приподнимаем карточку */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Зум картинки внутри карточки */
+.card-img {
+    transition: transform 0.5s ease;
+}
+
+.specialist-card:hover .card-img,
+.service-card:hover .card-img {
+    transform: scale(1.1); /* Увеличение картинки при наведении */
+}
+
+/* Кнопка "Записаться" */
+.btn-orange {
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-orange:hover {
+    background-color: #d35b3d;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(231, 111, 81, 0.4);
+}
+
+.btn-orange:active {
+    transform: translateY(1px); /* Эффект нажатия */
+}
+
+
+/* --- Формы (Запись, Авторизация) --- */
+.booking-form-new, .auth-card {
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+.form-card input, .form-card select, .auth-form input {
+    transition: all 0.3s ease;
+}
+
+/* Эффект при фокусе на поле ввода */
+.form-card input:focus, .form-card select:focus, .auth-form input:focus {
+    transform: scale(1.02); /* Легкое увеличение */
+    box-shadow: 0 0 10px rgba(42, 157, 143, 0.3); /* Свечение */
+    background-color: #ffffff;
+}
+
+/* Вкладки авторизации */
+.auth-tab {
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+}
+
+.auth-tab:hover {
+    transform: scale(1.02);
+}
+
+
+/* --- Личный кабинет и Админка --- */
+.sidebar {
+    animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.profile-panel-new {
+    animation: slideInUp 0.8s ease-out 0.2s forwards; /* Появление с задержкой */
+    opacity: 0;
+}
+
+.sidebar-menu li a {
+    display: inline-block; /* Чтобы работал transform */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Сдвиг текста в меню при наведении */
+.sidebar-menu li a:hover {
+    color: #e76f51;
+    transform: translateX(10px);
+}
+
+/* Парящий аватар */
+.avatar-new {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Кнопки профиля */
+.btn-orange-small {
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-orange-small:hover {
+    background-color: #d35b3d;
+    transform: translateY(-3px) scale(1.05);
+}
