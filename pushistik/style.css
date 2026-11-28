@@ -713,3 +713,30 @@ input[type="password"]:focus {
     background-color: #d35b3d;
     transform: translateY(-3px) scale(1.05);
 }
+
+/* ===== ДОПОЛНЕНИЯ ДЛЯ BOOTSTRAP 5 ===== */
+/* Кастомные цвета кнопок */
+.btn-brand { background-color: #2a9d8f; color: white; border: none; }
+.btn-brand:hover { background-color: #21867a; color: white; }
+
+.btn-orange { background-color: #e76f51; color: white; border: none; }
+.btn-orange:hover { background-color: #d35b3d; color: white; }
+
+/* Утилиты для скруглений и теней (чтобы не писать inline-стили) */
+.rounded-4xl { border-radius: 30px !important; }
+.rounded-5xl { border-radius: 50px !important; }
+.shadow-custom { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) !important; }
+
+/* Бейдж в шапке */
+.navbar-brand-badge {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #2c3e50;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Отключаем стандартные рамки у карточек */
+.card { border: none; }
