@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пушистик — Записаться на услугу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="top-bar">
+        <a href="catalog.html" class="back-arrow">←</a>
+        <span class="brand-badge">Пушистик</span>
+        <div></div> <!-- Пустой div для правильного выравнивания -->
+    </header>
+
+    <main class="page-content">
+        <h1 class="page-title">Записаться на услугу</h1>
+
+        <form action="#" method="POST" class="booking-form-new">
+            <div class="form-cards-wrapper">
+                <!-- Карточка Владельца -->
+                <div class="form-card">
+                    <h3 class="card-title">Владелец</h3>
+                    
+                    <label for="owner-name">Введите имя</label>
+                    <input type="text" id="owner-name" name="owner_name" placeholder="Введите имя" required>
+
+                    <label for="owner-phone">Введите номер</label>
+                    <input type="tel" id="owner-phone" name="owner_phone" placeholder="Введите номер" required>
+
+                    <label for="service">Услуга</label>
+                    <select id="service" name="service" required>
+                        <option value="" disabled selected>Услуга</option>
+                        <option value="haircut">Стрижка собак</option>
+                        <option value="coloring">Покраска шерсти</option>
+                        <option value="claws">Стрижка когтей</option>
+                    </select>
+
+                    <label for="datetime">Дата и время</label>
+                    <input type="datetime-local" id="datetime" name="datetime" required>
+                </div>
+
+                <!-- Карточка Питомца -->
+                <div class="form-card">
+                    <h3 class="card-title">Питомец</h3>
+                    
+                    <label for="pet-name">Название питомца</label>
+                    <input type="text" id="pet-name" name="pet_name" placeholder="Название питомца" required>
+
+                    <label for="pet-breed">Введите породу</label>
+                    <input type="text" id="pet-breed" name="pet_breed" placeholder="Введите породу">
+
+                    <label for="pet-nickname">Введите кличку</label>
+                    <input type="text" id="pet-nickname" name="pet_nickname" placeholder="Введите кличку" required>
+
+                    <label for="pet-age">Введите возраст</label>
+                    <input type="number" id="pet-age" name="pet_age" min="0" max="30" placeholder="Введите возраст">
+                </div>
+            </div>
+
+            <!-- Кнопка вынесена из карточек -->
+            <div class="form-submit-wrapper">
+                <button type="submit" class="btn-orange">Записаться</button>
+            </div>
+        </form>
+    </main>
+    <script>
+    document.querySelector('.booking-form-new').addEventListener('submit', function(event) {
+        event.preventDefault(); // Отменяем перезагрузку страницы
+        alert('Спасибо! Вы успешно записались на услугу. Мы скоро свяжемся с вами!');
+        this.reset(); // Очищаем форму
+    });
+</script>
+</body>
+</html>
